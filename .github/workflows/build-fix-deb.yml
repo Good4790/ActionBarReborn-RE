@@ -1,0 +1,93 @@
+name: build-fix-deb
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 安装依赖（ldid / dpkg）
+        run: |
+          brew update >/dev/null
+          brew install ldid dpkg
+
+      - name: 准备 Theos + iOS SDK
+        run: |
+          export THEOS=$HOME/theos
+          mkdir -p $THEOS
+          git clone --recursive --depth 1 https://github.com/theos/theos.git $THEOS
+          git clone --depth 1 https://github.com/theos/sdks.git $THEOS/sdks
+          ls $THEOS/sdks | head
+
+      - name: 编译 ABRDockFix.dylib
+        run: |
+          export THEOS=$HOME/theos
+          make -C fix clean || true
+          make -C fix stage FINALPACKAGE=1 THEOS=$THEOS
+          find fix/.theos/_ -name "*.dylib" -o -name "*.plist" | sort
+
+      - name: 组装合并 deb（原插件 + 修复层）
+        run: |
+          set -e
+          STAGE=fix/.theos/_
+          OUT=pkg
+          rm -rf $OUT && mkdir -p $OUT/DEBIAN \
+            $OUT/Library/MobileSubstrate/DynamicLibraries
+          LIB=$OUT/Library/MobileSubstrate/DynamicLibraries
+
+          # 原插件（未改动）
+          cp base/ActionBarReborn.dylib $LIB/
+          cp base/ActionBarReborn.plist $LIB/
+          ln -sf /usr/lib/DynamicPatches/AutoPatches.dylib $LIB/ActionBarReborn.dylib.roothidepatch
+
+          # 修复层
+          cp $STAGE/Library/MobileSubstrate/DynamicLibraries/ABRDockFix.dylib $LIB/
+          cp fix/ABRDockFix.plist $LIB/ABRDockFix.plist
+          ln -sf /usr/lib/DynamicPatches/AutoPatches.dylib $LIB/ABRDockFix.dylib.roothidepatch
+
+          # 签名（保留已有签名即可，ldid 重签防注入失败）
+          ldid -S $LIB/ActionBarReborn.dylib || true
+          ldid -S $LIB/ABRDockFix.dylib || true
+
+          SIZE=$(du -sk --exclude=DEBIAN $OUT 2>/dev/null | cut -f1 || du -sk $OUT | cut -f1)
+          cat > $OUT/DEBIAN/control <<EOF
+          Package: netskao.actionbarreborns
+          Name: ActionBar Reborn (Dock Fix)
+          Version: 1.1-2+fix1
+          Architecture: iphoneos-arm64e
+          Section: Netskao-Tweaks
+          Depends: firmware (>= 15.0), mobilesubstrate
+          Pre-Depends: rootless-compat(>= 0.9)
+          Installed-Size: $SIZE
+          Author: Netskao (fix layer by Good4790)
+          Description: 键盘底部显示[撤销][选择][粘贴]按钮；修复弹出键盘时按钮随机不跟随出现的问题。
+          EOF
+
+          dpkg-deb -b $OUT ActionBarReborn_1.1-2_fix1_arm64e.deb
+          dpkg-deb -c ActionBarReborn_1.1-2_fix1_arm64e.deb
+          dpkg-deb -f ActionBarReborn_1.1-2_fix1_arm64e.deb Package Version Architecture
+
+      - name: 上传构建产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: ActionBarReborn-fix-deb
+          path: ActionBarReborn_1.1-2_fix1_arm64e.deb
+
+      - name: 发布 Release（可直接下载安装）
+        if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete "v1.1-2-fix1" --yes --cleanup-tag || true
+          gh release create "v1.1-2-fix1" \
+            ActionBarReborn_1.1-2_fix1_arm64e.deb \
+            --title "ActionBar Reborn 1.1-2 + Dock 显示修复 (fix1)" \
+            --notes "在原插件（未改动）之外增加 ABRDockFix.dylib：在 dock view 每次上屏时回放一次 -setRightDockItem:，修复「弹出键盘时按钮有时不跟着出现、收起再展开才出现」的问题。安装后如仍异常，日志在 /var/tmp/abrdockfix.log。"

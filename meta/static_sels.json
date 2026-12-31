@@ -1,0 +1,45 @@
+{
+ "get oneButton": [],
+ "set oneButton:": [],
+ "get twoButton": [],
+ "set twoButton:": [],
+ "get threeButton": [],
+ "set threeButton:": [],
+ "ctor": [
+  "beginUndoGrouping",
+  "setOrientation_",
+  "oneButton",
+  "setOneButton_",
+  "twoButton",
+  "setTwoButton_",
+  "threeButton",
+  "setThreeButton_",
+  "initWithFrame_",
+  "onePressed_",
+  "twoPressed_",
+  "threePressed_",
+  "_dockItemButtonWasTapped_withEve",
+  "setRightDockItem_"
+ ],
+ "UndoMgr.beginUndoGrouping": [],
+ "UIKeyboard.setOrientation:": [],
+ "DockView.initWithFrame:": [
+  "_dockItemButtonWasTapped_withEve",
+  "activeInstance",
+  "activeKeyboard",
+  "twoPressed_",
+  "threePressed_",
+  "onePressed_"
+ ],
+ "DockView.onePressed:": [
+  "undo"
+ ],
+ "DockView.twoPressed:": [
+  "redo"
+ ],
+ "DockView.threePressed:": [],
+ "DockView._configureDockItem:": [],
+ "DockView._dockItemButtonWasTapped:withEvent:": [],
+ "DockView.setRightDockItem:": [],
+ "DockView.dealloc": []
+}

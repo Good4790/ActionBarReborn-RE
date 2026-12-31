@@ -1,0 +1,82 @@
+{
+ "-1": {
+  "err": "Invalid memory fetch (UC_ERR_FETCH_UNMAPPED) @0x7ff00000",
+  "insts": 725,
+  "naddr": 689,
+  "seq": [
+   [
+    "?0x0",
+    "tag"
+   ]
+  ]
+ },
+ "0": {
+  "err": "Invalid memory fetch (UC_ERR_FETCH_UNMAPPED) @0x7ff00000",
+  "insts": 725,
+  "naddr": 689,
+  "seq": [
+   [
+    "?0x0",
+    "tag"
+   ]
+  ],
+  "strings": []
+ },
+ "1": {
+  "err": "Invalid memory fetch (UC_ERR_FETCH_UNMAPPED) @0x7ff00000",
+  "insts": 725,
+  "naddr": 689,
+  "seq": [
+   [
+    "?0x0",
+    "tag"
+   ]
+  ],
+  "strings": []
+ },
+ "2": {
+  "err": "Invalid memory fetch (UC_ERR_FETCH_UNMAPPED) @0x7ff00000",
+  "insts": 725,
+  "naddr": 689,
+  "seq": [
+   [
+    "?0x0",
+    "tag"
+   ]
+  ]
+ },
+ "3": {
+  "err": "Invalid memory fetch (UC_ERR_FETCH_UNMAPPED) @0x7ff00000",
+  "insts": 725,
+  "naddr": 689,
+  "seq": [
+   [
+    "?0x0",
+    "tag"
+   ]
+  ],
+  "strings": []
+ },
+ "4": {
+  "err": "Invalid memory fetch (UC_ERR_FETCH_UNMAPPED) @0x7ff00000",
+  "insts": 725,
+  "naddr": 689,
+  "seq": [
+   [
+    "?0x0",
+    "tag"
+   ]
+  ]
+ },
+ "5": {
+  "err": "Invalid memory fetch (UC_ERR_FETCH_UNMAPPED) @0x7ff00000",
+  "insts": 725,
+  "naddr": 689,
+  "seq": [
+   [
+    "?0x0",
+    "tag"
+   ]
+  ]
+ }
+}

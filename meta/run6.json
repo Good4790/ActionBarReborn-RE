@@ -1,0 +1,1749 @@
+{
+ "onePressed_1b1dc": {
+  "best_seq": [
+   {
+    "cls": "UIImpactFeedbackGenerator",
+    "sel": "initWithStyle:",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x39248"
+   },
+   {
+    "cls": "UIImpactFeedbackGenerator",
+    "sel": "prepare",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x39258"
+   },
+   {
+    "cls": "UIImpactFeedbackGenerator",
+    "sel": "impactOccurred",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x40974"
+   },
+   {
+    "cls": "UIView",
+    "sel": "animateWithDuration:animations:completion:",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x399fc"
+   },
+   {
+    "cls": "?0x0",
+    "sel": "titleLabel",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x1eafc"
+   },
+   {
+    "cls": "NSObject",
+    "sel": "text",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x1e29c"
+   },
+   {
+    "cls": "NSLocale",
+    "sel": "preferredLanguages",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x405ac"
+   },
+   {
+    "cls": "NSLocale",
+    "sel": "firstObject",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x406ac"
+   },
+   {
+    "cls": "NSString",
+    "sel": "substringToIndex:",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x407ac"
+   },
+   {
+    "cls": "NSString",
+    "sel": "isEqualToString:",
+    "a0": "\u001c",
+    "a1": "",
+    "a2": "",
+    "at": "0x374ac"
+   },
+   {
+    "cls": "NSLocale",
+    "sel": "preferredLanguages",
+    "a0": "\u001c",
+    "a1": "",
+    "a2": "",
+    "at": "0x4074c"
+   },
+   {
+    "cls": "NSLocale",
+    "sel": "firstObject",
+    "a0": "\u001c",
+    "a1": "",
+    "a2": "",
+    "at": "0x36d20"
+   },
+   {
+    "cls": "NSString",
+    "sel": "substringToIndex:",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x36d54"
+   },
+   {
+    "cls": "NSString",
+    "sel": "isEqualToString:",
+    "a0": "\u001c",
+    "a1": "",
+    "a2": "",
+    "at": "0x4090c"
+   },
+   {
+    "cls": "?0x50358",
+    "sel": "objectForKey:",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x408cc"
+   },
+   {
+    "cls": "?0x50358",
+    "sel": "objectForKey:",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x4076c"
+   },
+   {
+    "cls": "NSString",
+    "sel": "isEqualToString:",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x1b798"
+   },
+   {
+    "cls": "NSObject",
+    "sel": "text",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x1dd24"
+   },
+   {
+    "cls": "NSLocale",
+    "sel": "preferredLanguages",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x405ac"
+   },
+   {
+    "cls": "NSLocale",
+    "sel": "firstObject",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x406ac"
+   },
+   {
+    "cls": "NSString",
+    "sel": "substringToIndex:",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x407ac"
+   },
+   {
+    "cls": "NSString",
+    "sel": "isEqualToString:",
+    "a0": "\u001c",
+    "a1": "",
+    "a2": "",
+    "at": "0x374ac"
+   },
+   {
+    "cls": "NSLocale",
+    "sel": "preferredLanguages",
+    "a0": "\u001c",
+    "a1": "",
+    "a2": "",
+    "at": "0x4074c"
+   },
+   {
+    "cls": "NSLocale",
+    "sel": "firstObject",
+    "a0": "\u001c",
+    "a1": "",
+    "a2": "",
+    "at": "0x36d20"
+   },
+   {
+    "cls": "NSString",
+    "sel": "substringToIndex:",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x36d54"
+   },
+   {
+    "cls": "NSString",
+    "sel": "isEqualToString:",
+    "a0": "\u001c",
+    "a1": "",
+    "a2": "",
+    "at": "0x4090c"
+   },
+   {
+    "cls": "?0x50358",
+    "sel": "objectForKey:",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x408cc"
+   },
+   {
+    "cls": "?0x50358",
+    "sel": "objectForKey:",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x4076c"
+   },
+   {
+    "cls": "NSString",
+    "sel": "isEqualToString:",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x3da14"
+   }
+  ],
+  "best_preset": {
+   "canUndo": 0,
+   "canRedo": 0,
+   "lang": "zh-Hans-CN",
+   "paste": null
+  },
+  "insts": [
+   6633,
+   6633,
+   6633,
+   6633,
+   6633,
+   6633,
+   6633,
+   6633,
+   6633,
+   6633,
+   6633,
+   6633,
+   6633,
+   6633,
+   6633,
+   6633
+  ],
+  "seqlen": [
+   29,
+   29,
+   29,
+   29,
+   29,
+   29,
+   29,
+   29,
+   29,
+   29,
+   29,
+   29,
+   29,
+   29,
+   29,
+   29
+  ],
+  "covered": 4046,
+  "stable": 4046,
+  "sensitive": [],
+  "all_sels": [
+   "animateWithDuration:animations:completion:",
+   "firstObject",
+   "impactOccurred",
+   "initWithStyle:",
+   "isEqualToString:",
+   "objectForKey:",
+   "preferredLanguages",
+   "prepare",
+   "substringToIndex:",
+   "text",
+   "titleLabel"
+  ]
+ },
+ "twoPressed_20b9c": {
+  "best_seq": [
+   {
+    "cls": "UIImpactFeedbackGenerator",
+    "sel": "initWithStyle:",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x39248"
+   },
+   {
+    "cls": "UIImpactFeedbackGenerator",
+    "sel": "prepare",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x39258"
+   },
+   {
+    "cls": "UIImpactFeedbackGenerator",
+    "sel": "impactOccurred",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x40974"
+   },
+   {
+    "cls": "UIView",
+    "sel": "animateWithDuration:animations:completion:",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x399fc"
+   },
+   {
+    "cls": "UIKeyboardImpl",
+    "sel": "activeInstance",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x22b1c"
+   },
+   {
+    "cls": "UIKeyboardImpl",
+    "sel": "inputDelegate",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x24eb0"
+   },
+   {
+    "cls": "?0x0",
+    "sel": "titleLabel",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x3edf4"
+   },
+   {
+    "cls": "NSObject",
+    "sel": "text",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x26608"
+   },
+   {
+    "cls": "NSLocale",
+    "sel": "preferredLanguages",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x405ac"
+   },
+   {
+    "cls": "NSLocale",
+    "sel": "firstObject",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x406ac"
+   },
+   {
+    "cls": "NSString",
+    "sel": "substringToIndex:",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x407ac"
+   },
+   {
+    "cls": "NSString",
+    "sel": "isEqualToString:",
+    "a0": "\u001c",
+    "a1": "",
+    "a2": "",
+    "at": "0x374ac"
+   },
+   {
+    "cls": "NSLocale",
+    "sel": "preferredLanguages",
+    "a0": "\u001c",
+    "a1": "",
+    "a2": "",
+    "at": "0x4074c"
+   },
+   {
+    "cls": "NSLocale",
+    "sel": "firstObject",
+    "a0": "\u001c",
+    "a1": "",
+    "a2": "",
+    "at": "0x36d20"
+   },
+   {
+    "cls": "NSString",
+    "sel": "substringToIndex:",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x36d54"
+   },
+   {
+    "cls": "NSString",
+    "sel": "isEqualToString:",
+    "a0": "\u001c",
+    "a1": "",
+    "a2": "",
+    "at": "0x4090c"
+   },
+   {
+    "cls": "?0x50358",
+    "sel": "objectForKey:",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x408cc"
+   },
+   {
+    "cls": "?0x50358",
+    "sel": "objectForKey:",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x4076c"
+   },
+   {
+    "cls": "NSString",
+    "sel": "isEqualToString:",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x2253c"
+   },
+   {
+    "cls": "NSObject",
+    "sel": "text",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x2750c"
+   },
+   {
+    "cls": "NSLocale",
+    "sel": "preferredLanguages",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x405ac"
+   },
+   {
+    "cls": "NSLocale",
+    "sel": "firstObject",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x406ac"
+   },
+   {
+    "cls": "NSString",
+    "sel": "substringToIndex:",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x407ac"
+   },
+   {
+    "cls": "NSString",
+    "sel": "isEqualToString:",
+    "a0": "\u001c",
+    "a1": "",
+    "a2": "",
+    "at": "0x374ac"
+   },
+   {
+    "cls": "NSLocale",
+    "sel": "preferredLanguages",
+    "a0": "\u001c",
+    "a1": "",
+    "a2": "",
+    "at": "0x4074c"
+   },
+   {
+    "cls": "NSLocale",
+    "sel": "firstObject",
+    "a0": "\u001c",
+    "a1": "",
+    "a2": "",
+    "at": "0x36d20"
+   },
+   {
+    "cls": "NSString",
+    "sel": "substringToIndex:",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x36d54"
+   },
+   {
+    "cls": "NSString",
+    "sel": "isEqualToString:",
+    "a0": "\u001c",
+    "a1": "",
+    "a2": "",
+    "at": "0x4090c"
+   },
+   {
+    "cls": "?0x50358",
+    "sel": "objectForKey:",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x408cc"
+   },
+   {
+    "cls": "?0x50358",
+    "sel": "objectForKey:",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x4076c"
+   },
+   {
+    "cls": "NSString",
+    "sel": "isEqualToString:",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x26d94"
+   },
+   {
+    "cls": "NSObject",
+    "sel": "text",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x224ec"
+   },
+   {
+    "cls": "NSLocale",
+    "sel": "preferredLanguages",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x405ac"
+   },
+   {
+    "cls": "NSLocale",
+    "sel": "firstObject",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x406ac"
+   },
+   {
+    "cls": "NSString",
+    "sel": "substringToIndex:",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x407ac"
+   },
+   {
+    "cls": "NSString",
+    "sel": "isEqualToString:",
+    "a0": "\u001c",
+    "a1": "",
+    "a2": "",
+    "at": "0x374ac"
+   },
+   {
+    "cls": "NSLocale",
+    "sel": "preferredLanguages",
+    "a0": "\u001c",
+    "a1": "",
+    "a2": "",
+    "at": "0x4074c"
+   },
+   {
+    "cls": "NSLocale",
+    "sel": "firstObject",
+    "a0": "\u001c",
+    "a1": "",
+    "a2": "",
+    "at": "0x36d20"
+   },
+   {
+    "cls": "NSString",
+    "sel": "substringToIndex:",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x36d54"
+   },
+   {
+    "cls": "NSString",
+    "sel": "isEqualToString:",
+    "a0": "\u001c",
+    "a1": "",
+    "a2": "",
+    "at": "0x4090c"
+   },
+   {
+    "cls": "?0x50358",
+    "sel": "objectForKey:",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x408cc"
+   },
+   {
+    "cls": "?0x50358",
+    "sel": "objectForKey:",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x4076c"
+   },
+   {
+    "cls": "NSString",
+    "sel": "isEqualToString:",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x3e6cc"
+   }
+  ],
+  "best_preset": {
+   "canUndo": 0,
+   "canRedo": 0,
+   "lang": "zh-Hans-CN",
+   "paste": null
+  },
+  "insts": [
+   9722,
+   9722,
+   9722,
+   9722,
+   9722,
+   9722,
+   9722,
+   9722,
+   9722,
+   9722,
+   9722,
+   9722,
+   9722,
+   9722,
+   9722,
+   9722
+  ],
+  "seqlen": [
+   43,
+   43,
+   43,
+   43,
+   43,
+   43,
+   43,
+   43,
+   43,
+   43,
+   43,
+   43,
+   43,
+   43,
+   43,
+   43
+  ],
+  "covered": 4868,
+  "stable": 4868,
+  "sensitive": [],
+  "all_sels": [
+   "activeInstance",
+   "animateWithDuration:animations:completion:",
+   "firstObject",
+   "impactOccurred",
+   "initWithStyle:",
+   "inputDelegate",
+   "isEqualToString:",
+   "objectForKey:",
+   "preferredLanguages",
+   "prepare",
+   "substringToIndex:",
+   "text",
+   "titleLabel"
+  ]
+ },
+ "threePressed_28d4c": {
+  "best_seq": [
+   {
+    "cls": "UIImpactFeedbackGenerator",
+    "sel": "initWithStyle:",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x39248"
+   },
+   {
+    "cls": "UIImpactFeedbackGenerator",
+    "sel": "prepare",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x39258"
+   },
+   {
+    "cls": "UIImpactFeedbackGenerator",
+    "sel": "impactOccurred",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x40974"
+   },
+   {
+    "cls": "UIView",
+    "sel": "animateWithDuration:animations:completion:",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x399fc"
+   },
+   {
+    "cls": "UIKeyboardImpl",
+    "sel": "activeInstance",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x29758"
+   },
+   {
+    "cls": "UIKeyboardImpl",
+    "sel": "inputDelegate",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x29f2c"
+   },
+   {
+    "cls": "UIPasteboard",
+    "sel": "generalPasteboard",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x2c03c"
+   },
+   {
+    "cls": "UIPasteboard",
+    "sel": "image",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x29a3c"
+   },
+   {
+    "cls": "NSObject",
+    "sel": "paste:",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x2936c"
+   }
+  ],
+  "best_preset": {
+   "canUndo": 0,
+   "canRedo": 0,
+   "lang": "zh-Hans-CN",
+   "paste": null
+  },
+  "insts": [
+   2105,
+   2105,
+   2105,
+   2105,
+   2105,
+   2105,
+   2105,
+   2105,
+   2105,
+   2105,
+   2105,
+   2105,
+   2105,
+   2105,
+   2105,
+   2105
+  ],
+  "seqlen": [
+   9,
+   9,
+   9,
+   9,
+   9,
+   9,
+   9,
+   9,
+   9,
+   9,
+   9,
+   9,
+   9,
+   9,
+   9,
+   9
+  ],
+  "covered": 1960,
+  "stable": 1960,
+  "sensitive": [],
+  "all_sels": [
+   "activeInstance",
+   "animateWithDuration:animations:completion:",
+   "generalPasteboard",
+   "image",
+   "impactOccurred",
+   "initWithStyle:",
+   "inputDelegate",
+   "paste:",
+   "prepare"
+  ]
+ },
+ "_configureDockItem_2c220": {
+  "best_seq": [
+   {
+    "cls": "UIKeyboard",
+    "sel": "activeKeyboard",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x3f96c"
+   },
+   {
+    "cls": "UIKeyboardCandidateController",
+    "sel": "sharedInstance",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x3f764"
+   },
+   {
+    "cls": "UIKeyboardCandidateController",
+    "sel": "renderConfig",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x3f92c"
+   },
+   {
+    "cls": "UIKeyboardCandidateController",
+    "sel": "lightKeyboard",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x3f784"
+   },
+   {
+    "cls": "UIKeyboard",
+    "sel": "isActive",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x32320"
+   },
+   {
+    "cls": "UIKeyboardDockView",
+    "sel": "oneButton",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x3f8cc"
+   },
+   {
+    "cls": "UIColor",
+    "sel": "colorWithWhite:alpha:",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x2f4c4"
+   },
+   {
+    "cls": "UIButton",
+    "sel": "setBackgroundColor:",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x3f704"
+   },
+   {
+    "cls": "UIKeyboardDockView",
+    "sel": "twoButton",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x2fb98"
+   },
+   {
+    "cls": "UIColor",
+    "sel": "colorWithWhite:alpha:",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x31850"
+   },
+   {
+    "cls": "UIButton",
+    "sel": "setBackgroundColor:",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x32980"
+   },
+   {
+    "cls": "UIKeyboardDockView",
+    "sel": "threeButton",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x2fb14"
+   },
+   {
+    "cls": "UIColor",
+    "sel": "colorWithWhite:alpha:",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x3fa6c"
+   },
+   {
+    "cls": "UIButton",
+    "sel": "setBackgroundColor:",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x30afc"
+   },
+   {
+    "cls": "UIKeyboardDockView",
+    "sel": "oneButton",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x31764"
+   },
+   {
+    "cls": "UIColor",
+    "sel": "whiteColor",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x2fb58"
+   },
+   {
+    "cls": "UIButton",
+    "sel": "setTitleColor:forState:",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x3ffac"
+   },
+   {
+    "cls": "UIKeyboardDockView",
+    "sel": "twoButton",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x3fb2c"
+   },
+   {
+    "cls": "UIColor",
+    "sel": "whiteColor",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x2ec80"
+   },
+   {
+    "cls": "UIButton",
+    "sel": "setTitleColor:forState:",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x3f84c"
+   },
+   {
+    "cls": "UIKeyboardDockView",
+    "sel": "threeButton",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x2de7c"
+   },
+   {
+    "cls": "UIColor",
+    "sel": "whiteColor",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x2fec0"
+   },
+   {
+    "cls": "UIButton",
+    "sel": "setTitleColor:forState:",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x3046c"
+   }
+  ],
+  "best_preset": {
+   "canUndo": 0,
+   "canRedo": 0,
+   "lang": "zh-Hans-CN",
+   "paste": null
+  },
+  "insts": [
+   3848,
+   3848,
+   3848,
+   3848,
+   3848,
+   3848,
+   3848,
+   3848,
+   3848,
+   3848,
+   3848,
+   3848,
+   3848,
+   3848,
+   3848,
+   3848
+  ],
+  "seqlen": [
+   23,
+   23,
+   23,
+   23,
+   23,
+   23,
+   23,
+   23,
+   23,
+   23,
+   23,
+   23,
+   23,
+   23,
+   23,
+   23
+  ],
+  "covered": 3519,
+  "stable": 3519,
+  "sensitive": [],
+  "all_sels": [
+   "activeKeyboard",
+   "colorWithWhite:alpha:",
+   "isActive",
+   "lightKeyboard",
+   "oneButton",
+   "renderConfig",
+   "setBackgroundColor:",
+   "setTitleColor:forState:",
+   "sharedInstance",
+   "threeButton",
+   "twoButton",
+   "whiteColor"
+  ]
+ },
+ "_dockItemButtonWasTapped_32c88": {
+  "best_seq": [
+   {
+    "cls": "?0x0",
+    "sel": "tag",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x32f60"
+   }
+  ],
+  "best_preset": {
+   "canUndo": 0,
+   "canRedo": 0,
+   "lang": "zh-Hans-CN",
+   "paste": null
+  },
+  "insts": [
+   725,
+   725,
+   725,
+   725,
+   725,
+   725,
+   725,
+   725,
+   725,
+   725,
+   725,
+   725,
+   725,
+   725,
+   725,
+   725
+  ],
+  "seqlen": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "covered": 689,
+  "stable": 689,
+  "sensitive": [],
+  "all_sels": [
+   "tag"
+  ]
+ },
+ "setRightDockItem_3442c": {
+  "best_seq": [
+   {
+    "cls": "UIKeyboardDockItem",
+    "sel": "initWithImageName:identifier:",
+    "a0": "\u001c",
+    "a1": "\u001c",
+    "a2": "",
+    "at": "0x4042c"
+   },
+   {
+    "cls": "UIKeyboardDockItem",
+    "sel": "button",
+    "a0": "\u001c",
+    "a1": "\u001c",
+    "a2": "",
+    "at": "0x4034c"
+   },
+   {
+    "cls": "UIKeyboardDockItem",
+    "sel": "setTag:",
+    "a0": "",
+    "a1": "\u001c",
+    "a2": "",
+    "at": "0x403ec"
+   }
+  ],
+  "best_preset": {
+   "canUndo": 0,
+   "canRedo": 0,
+   "lang": "zh-Hans-CN",
+   "paste": null
+  },
+  "insts": [
+   1335,
+   1335,
+   1335,
+   1335,
+   1335,
+   1335,
+   1335,
+   1335,
+   1335,
+   1335,
+   1335,
+   1335,
+   1335,
+   1335,
+   1335,
+   1335
+  ],
+  "seqlen": [
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3
+  ],
+  "covered": 1292,
+  "stable": 1292,
+  "sensitive": [],
+  "all_sels": [
+   "button",
+   "initWithImageName:identifier:",
+   "setTag:"
+  ]
+ },
+ "dockview_initWithFrame_cf10": {
+  "best_seq": [],
+  "best_preset": {
+   "canUndo": 0,
+   "canRedo": 0,
+   "lang": "zh-Hans-CN",
+   "paste": null
+  },
+  "insts": [
+   1204,
+   1204,
+   1204,
+   1204,
+   1204,
+   1204,
+   1204,
+   1204,
+   1204,
+   1204,
+   1204,
+   1204,
+   1204,
+   1204,
+   1204,
+   1204
+  ],
+  "seqlen": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "covered": 1171,
+  "stable": 1171,
+  "sensitive": [],
+  "all_sels": []
+ },
+ "dealloc_36118": {
+  "best_seq": [
+   {
+    "cls": "?0x0",
+    "sel": "removeFromSuperview",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x404ec"
+   },
+   {
+    "cls": "UIKeyboardDockView",
+    "sel": "setOneButton:",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x4050c"
+   },
+   {
+    "cls": "UIKeyboardDockView",
+    "sel": "setTwoButton:",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x362ec"
+   },
+   {
+    "cls": "UIKeyboardDockView",
+    "sel": "setThreeButton:",
+    "a0": "",
+    "a1": "",
+    "a2": "",
+    "at": "0x4052c"
+   }
+  ],
+  "best_preset": {
+   "canUndo": 0,
+   "canRedo": 0,
+   "lang": "zh-Hans-CN",
+   "paste": null
+  },
+  "insts": [
+   168,
+   168,
+   168,
+   168,
+   168,
+   168,
+   168,
+   168,
+   168,
+   168,
+   168,
+   168,
+   168,
+   168,
+   168,
+   168
+  ],
+  "seqlen": [
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4
+  ],
+  "covered": 162,
+  "stable": 162,
+  "sensitive": [],
+  "all_sels": [
+   "removeFromSuperview",
+   "setOneButton:",
+   "setThreeButton:",
+   "setTwoButton:"
+  ]
+ },
+ "undomanager_beginUndoGrouping_c1fc": {
+  "best_seq": [],
+  "best_preset": {
+   "canUndo": 0,
+   "canRedo": 0,
+   "lang": "zh-Hans-CN",
+   "paste": null
+  },
+  "insts": [
+   105,
+   105,
+   105,
+   105,
+   105,
+   105,
+   105,
+   105,
+   105,
+   105,
+   105,
+   105,
+   105,
+   105,
+   105,
+   105
+  ],
+  "seqlen": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "covered": 103,
+  "stable": 103,
+  "sensitive": [],
+  "all_sels": []
+ },
+ "uikeyboard_setOrientation_c3d0": {
+  "best_seq": [],
+  "best_preset": {
+   "canUndo": 0,
+   "canRedo": 0,
+   "lang": "zh-Hans-CN",
+   "paste": null
+  },
+  "insts": [
+   211,
+   211,
+   211,
+   211,
+   211,
+   211,
+   211,
+   211,
+   211,
+   211,
+   211,
+   211,
+   211,
+   211,
+   211,
+   211
+  ],
+  "seqlen": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "covered": 207,
+  "stable": 207,
+  "sensitive": [],
+  "all_sels": []
+ },
+ "get_oneButton_69d4": {
+  "best_seq": [],
+  "best_preset": {
+   "canUndo": 0,
+   "canRedo": 0,
+   "lang": "zh-Hans-CN",
+   "paste": null
+  },
+  "insts": [
+   226,
+   226,
+   226,
+   226,
+   226,
+   226,
+   226,
+   226,
+   226,
+   226,
+   226,
+   226,
+   226,
+   226,
+   226,
+   226
+  ],
+  "seqlen": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "covered": 214,
+  "stable": 214,
+  "sensitive": [],
+  "all_sels": []
+ },
+ "set_oneButton_6d48": {
+  "best_seq": [],
+  "best_preset": {
+   "canUndo": 0,
+   "canRedo": 0,
+   "lang": "zh-Hans-CN",
+   "paste": null
+  },
+  "insts": [
+   63,
+   63,
+   63,
+   63,
+   63,
+   63,
+   63,
+   63,
+   63,
+   63,
+   63,
+   63,
+   63,
+   63,
+   63,
+   63
+  ],
+  "seqlen": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "covered": 46,
+  "stable": 46,
+  "sensitive": [],
+  "all_sels": []
+ },
+ "get_twoButton_6f5c": {
+  "best_seq": [],
+  "best_preset": {
+   "canUndo": 0,
+   "canRedo": 0,
+   "lang": "zh-Hans-CN",
+   "paste": null
+  },
+  "insts": [
+   151,
+   151,
+   151,
+   151,
+   151,
+   151,
+   151,
+   151,
+   151,
+   151,
+   151,
+   151,
+   151,
+   151,
+   151,
+   151
+  ],
+  "seqlen": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "covered": 141,
+  "stable": 141,
+  "sensitive": [],
+  "all_sels": []
+ },
+ "set_twoButton_7290": {
+  "best_seq": [],
+  "best_preset": {
+   "canUndo": 0,
+   "canRedo": 0,
+   "lang": "zh-Hans-CN",
+   "paste": null
+  },
+  "insts": [
+   225,
+   225,
+   225,
+   225,
+   225,
+   225,
+   225,
+   225,
+   225,
+   225,
+   225,
+   225,
+   225,
+   225,
+   225,
+   225
+  ],
+  "seqlen": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "covered": 205,
+  "stable": 205,
+  "sensitive": [],
+  "all_sels": []
+ },
+ "get_threeButton_761c": {
+  "best_seq": [],
+  "best_preset": {
+   "canUndo": 0,
+   "canRedo": 0,
+   "lang": "zh-Hans-CN",
+   "paste": null
+  },
+  "insts": [
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120
+  ],
+  "seqlen": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "covered": 110,
+  "stable": 110,
+  "sensitive": [],
+  "all_sels": []
+ },
+ "set_threeButton_791c": {
+  "best_seq": [],
+  "best_preset": {
+   "canUndo": 0,
+   "canRedo": 0,
+   "lang": "zh-Hans-CN",
+   "paste": null
+  },
+  "insts": [
+   71,
+   71,
+   71,
+   71,
+   71,
+   71,
+   71,
+   71,
+   71,
+   71,
+   71,
+   71,
+   71,
+   71,
+   71,
+   71
+  ],
+  "seqlen": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "covered": 54,
+  "stable": 54,
+  "sensitive": [],
+  "all_sels": []
+ }
+}

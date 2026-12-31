@@ -1,0 +1,654 @@
+[
+ {
+  "imp": "_objc_opt_class",
+  "x0": 44760,
+  "x1": 234,
+  "x2": 171,
+  "x3": 99,
+  "lr": 44936
+ },
+ {
+  "imp": "_objc_opt_class",
+  "x0": 44760,
+  "x1": 234,
+  "x2": 171,
+  "x3": 99,
+  "lr": 44996
+ },
+ {
+  "imp": "_objc_opt_class",
+  "x0": 44760,
+  "x1": 234,
+  "x2": 171,
+  "x3": 99,
+  "lr": 45056
+ },
+ {
+  "imp": "_objc_opt_class",
+  "x0": 44760,
+  "x1": 234,
+  "x2": 171,
+  "x3": 99,
+  "lr": 45116
+ },
+ {
+  "imp": "_objc_opt_class",
+  "x0": 44760,
+  "x1": 234,
+  "x2": 171,
+  "x3": 99,
+  "lr": 45176
+ },
+ {
+  "imp": "_objc_opt_class",
+  "x0": 44760,
+  "x1": 234,
+  "x2": 171,
+  "x3": 99,
+  "lr": 45236
+ },
+ {
+  "imp": "_objc_opt_class",
+  "x0": 44760,
+  "x1": 234,
+  "x2": 171,
+  "x3": 99,
+  "lr": 45296
+ },
+ {
+  "imp": "_objc_opt_class",
+  "x0": 44760,
+  "x1": 234,
+  "x2": 171,
+  "x3": 99,
+  "lr": 45356
+ },
+ {
+  "imp": "_objc_opt_class",
+  "x0": 44760,
+  "x1": 234,
+  "x2": 171,
+  "x3": 99,
+  "lr": 45416
+ },
+ {
+  "imp": "_objc_opt_class",
+  "x0": 44760,
+  "x1": 234,
+  "x2": 171,
+  "x3": 99,
+  "lr": 45476
+ },
+ {
+  "imp": "_objc_opt_class",
+  "x0": 44760,
+  "x1": 234,
+  "x2": 171,
+  "x3": 99,
+  "lr": 45536
+ },
+ {
+  "imp": "_objc_opt_class",
+  "x0": 44760,
+  "x1": 234,
+  "x2": 171,
+  "x3": 99,
+  "lr": 45596
+ },
+ {
+  "imp": "_objc_opt_class",
+  "x0": 44760,
+  "x1": 234,
+  "x2": 171,
+  "x3": 99,
+  "lr": 45656
+ },
+ {
+  "imp": "_objc_opt_class",
+  "x0": 44760,
+  "x1": 234,
+  "x2": 171,
+  "x3": 99,
+  "lr": 45716
+ },
+ {
+  "imp": "_objc_opt_class",
+  "x0": 44760,
+  "x1": 234,
+  "x2": 171,
+  "x3": 99,
+  "lr": 45776
+ },
+ {
+  "imp": "_objc_opt_class",
+  "x0": 44760,
+  "x1": 234,
+  "x2": 171,
+  "x3": 99,
+  "lr": 45836
+ },
+ {
+  "imp": "_objc_opt_class",
+  "x0": 44760,
+  "x1": 234,
+  "x2": 171,
+  "x3": 99,
+  "lr": 45896
+ },
+ {
+  "imp": "_objc_opt_class",
+  "x0": 44760,
+  "x1": 234,
+  "x2": 171,
+  "x3": 99,
+  "lr": 45956
+ },
+ {
+  "imp": "_objc_opt_class",
+  "x0": 44760,
+  "x1": 234,
+  "x2": 171,
+  "x3": 99,
+  "lr": 46016
+ },
+ {
+  "imp": "_objc_opt_class",
+  "x0": 44760,
+  "x1": 234,
+  "x2": 171,
+  "x3": 99,
+  "lr": 46076
+ },
+ {
+  "imp": "_objc_opt_class",
+  "x0": 44760,
+  "x1": 234,
+  "x2": 171,
+  "x3": 99,
+  "lr": 46136
+ },
+ {
+  "imp": "_objc_opt_class",
+  "x0": 44760,
+  "x1": 234,
+  "x2": 171,
+  "x3": 99,
+  "lr": 46196
+ },
+ {
+  "imp": "_objc_opt_class",
+  "x0": 44760,
+  "x1": 234,
+  "x2": 171,
+  "x3": 99,
+  "lr": 46256
+ },
+ {
+  "imp": "_objc_opt_class",
+  "x0": 44760,
+  "x1": 234,
+  "x2": 171,
+  "x3": 99,
+  "lr": 46316
+ },
+ {
+  "imp": "_objc_opt_class",
+  "x0": 44760,
+  "x1": 234,
+  "x2": 171,
+  "x3": 99,
+  "lr": 46376
+ },
+ {
+  "imp": "_objc_opt_class",
+  "x0": 44760,
+  "x1": 234,
+  "x2": 171,
+  "x3": 99,
+  "lr": 46436
+ },
+ {
+  "imp": "_objc_opt_class",
+  "x0": 44760,
+  "x1": 234,
+  "x2": 171,
+  "x3": 99,
+  "lr": 46496
+ },
+ {
+  "imp": "_objc_opt_class",
+  "x0": 44760,
+  "x1": 234,
+  "x2": 171,
+  "x3": 99,
+  "lr": 46556
+ },
+ {
+  "imp": "_objc_opt_class",
+  "x0": 44760,
+  "x1": 234,
+  "x2": 171,
+  "x3": 99,
+  "lr": 46616
+ },
+ {
+  "imp": "_objc_opt_class",
+  "x0": 44760,
+  "x1": 234,
+  "x2": 171,
+  "x3": 99,
+  "lr": 46676
+ },
+ {
+  "imp": "_objc_opt_class",
+  "x0": 44760,
+  "x1": 234,
+  "x2": 171,
+  "x3": 99,
+  "lr": 46736
+ },
+ {
+  "imp": "_objc_opt_class",
+  "x0": 44760,
+  "x1": 234,
+  "x2": 171,
+  "x3": 99,
+  "lr": 46796
+ },
+ {
+  "imp": "_objc_opt_class",
+  "x0": 44760,
+  "x1": 234,
+  "x2": 171,
+  "x3": 99,
+  "lr": 46856
+ },
+ {
+  "imp": "__Unwind_Resume",
+  "x0": 345039,
+  "x0_s": "NSUndoManager",
+  "x1": 234,
+  "x2": 171,
+  "x3": 99,
+  "lr": 46896
+ },
+ {
+  "imp": "_MSHookMessageEx",
+  "x0": 345039,
+  "x0_s": "NSUndoManager",
+  "x1": 272232,
+  "x1_s": "beginUndoGrouping",
+  "x2": 49660,
+  "x3": 383168,
+  "lr": 46936
+ },
+ {
+  "imp": "__Unwind_Resume",
+  "x0": 344827,
+  "x0_s": "UIKeyboard",
+  "x1": 272232,
+  "x1_s": "beginUndoGrouping",
+  "x2": 49660,
+  "x3": 383168,
+  "lr": 46948
+ },
+ {
+  "imp": "_MSHookMessageEx",
+  "x0": 344827,
+  "x0_s": "UIKeyboard",
+  "x1": 272354,
+  "x1_s": "setOrientation:",
+  "x2": 50128,
+  "x3": 383176,
+  "lr": 244880
+ },
+ {
+  "imp": "__Unwind_Resume",
+  "x0": 344880,
+  "x0_s": "UIKeyboardDockView",
+  "x1": 272354,
+  "x1_s": "setOrientation:",
+  "x2": 50128,
+  "x3": 383176,
+  "lr": 47000
+ },
+ {
+  "imp": "_OBJC_CLASS_$_UIColor",
+  "x0": 344880,
+  "x0_s": "UIKeyboardDockView",
+  "x1": 344945,
+  "x1_s": "oneButton",
+  "x2": 1881143104,
+  "x3": 3,
+  "lr": 47256
+ },
+ {
+  "imp": "_objc_opt_class",
+  "x0": 344880,
+  "x0_s": "UIKeyboardDockView",
+  "x1": 344945,
+  "x1_s": "oneButton",
+  "x2": 1881143104,
+  "x3": 3,
+  "lr": 47336
+ },
+ {
+  "imp": "_objc_autoreleaseReturnValue",
+  "x0": 1881138112,
+  "x1": 1024,
+  "x2": 344960,
+  "x2_s": "%s@:",
+  "x3": 344967,
+  "lr": 244924
+ },
+ {
+  "imp": "_OBJC_CLASS_$_UIButton",
+  "x0": 344880,
+  "x0_s": "UIKeyboardDockView",
+  "x1": 272850,
+  "x1_s": "oneButton",
+  "x2": 27092,
+  "x3": 1881138112,
+  "lr": 47452
+ },
+ {
+  "imp": "_objc_autoreleaseReturnValue",
+  "x0": 1881138112,
+  "x1": 1024,
+  "x2": 344975,
+  "x2_s": "v@:%s",
+  "x3": 344967,
+  "lr": 244972
+ },
+ {
+  "imp": "_OBJC_CLASS_$_UIButton",
+  "x0": 344880,
+  "x0_s": "UIKeyboardDockView",
+  "x1": 273117,
+  "x1_s": "setOneButton:",
+  "x2": 27976,
+  "x3": 1881138112,
+  "lr": 47536
+ },
+ {
+  "imp": "_OBJC_CLASS_$_UIColor",
+  "x0": 344880,
+  "x0_s": "UIKeyboardDockView",
+  "x1": 344991,
+  "x1_s": "twoButton",
+  "x2": 1881142736,
+  "x3": 3,
+  "lr": 245008
+ },
+ {
+  "imp": "_objc_opt_class",
+  "x0": 0,
+  "x1": 344991,
+  "x1_s": "twoButton",
+  "x2": 344960,
+  "x2_s": "%s@:",
+  "x3": 3,
+  "lr": 47896
+ },
+ {
+  "imp": "_objc_autoreleaseReturnValue",
+  "x0": 1881138112,
+  "x1": 1024,
+  "x2": 344960,
+  "x2_s": "%s@:",
+  "x3": 3,
+  "lr": 47964
+ },
+ {
+  "imp": "_OBJC_CLASS_$_UIButton",
+  "x0": 344880,
+  "x0_s": "UIKeyboardDockView",
+  "x1": 273399,
+  "x1_s": "twoButton",
+  "x2": 28508,
+  "x3": 1881138112,
+  "lr": 245048
+ },
+ {
+  "imp": "_objc_autoreleaseReturnValue",
+  "x0": 1881138112,
+  "x1": 1024,
+  "x2": 344975,
+  "x2_s": "v@:%s",
+  "x3": 1881138112,
+  "lr": 48056
+ },
+ {
+  "imp": "_OBJC_CLASS_$_UIButton",
+  "x0": 344880,
+  "x0_s": "UIKeyboardDockView",
+  "x1": 273264,
+  "x1_s": "setTwoButton:",
+  "x2": 29328,
+  "x3": 1881138112,
+  "lr": 48096
+ },
+ {
+  "imp": "_OBJC_CLASS_$_UIColor",
+  "x0": 344880,
+  "x0_s": "UIKeyboardDockView",
+  "x1": 345013,
+  "x1_s": "threeButton",
+  "x2": 1881142368,
+  "x3": 3,
+  "lr": 245088
+ },
+ {
+  "imp": "_objc_opt_class",
+  "x0": 0,
+  "x1": 345013,
+  "x1_s": "threeButton",
+  "x2": 344960,
+  "x2_s": "%s@:",
+  "x3": 344967,
+  "lr": 48432
+ },
+ {
+  "imp": "_objc_autoreleaseReturnValue",
+  "x0": 1881138112,
+  "x1": 1024,
+  "x2": 344960,
+  "x2_s": "%s@:",
+  "x3": 344967,
+  "lr": 245140
+ },
+ {
+  "imp": "_OBJC_CLASS_$_UIButton",
+  "x0": 344880,
+  "x0_s": "UIKeyboardDockView",
+  "x1": 273361,
+  "x1_s": "threeButton",
+  "x2": 30236,
+  "x3": 1881138112,
+  "lr": 48516
+ },
+ {
+  "imp": "_objc_autoreleaseReturnValue",
+  "x0": 1881138112,
+  "x1": 1024,
+  "x2": 344975,
+  "x2_s": "v@:%s",
+  "x3": 344967,
+  "lr": 245188
+ },
+ {
+  "imp": "_OBJC_CLASS_$_UIButton",
+  "x0": 344880,
+  "x0_s": "UIKeyboardDockView",
+  "x1": 272413,
+  "x1_s": "setThreeButton:",
+  "x2": 31004,
+  "x3": 1881138112,
+  "lr": 48592
+ },
+ {
+  "imp": "_MSHookMessageEx",
+  "x0": 344880,
+  "x0_s": "UIKeyboardDockView",
+  "x1": 272691,
+  "x1_s": "initWithFrame:",
+  "x2": 53008,
+  "x3": 383184,
+  "lr": 48644
+ },
+ {
+  "imp": "_objc_getAssociatedObject",
+  "x0": 344967,
+  "x1": 272691,
+  "x1_s": "initWithFrame:",
+  "x2": 53008,
+  "x3": 383184,
+  "lr": 48832
+ },
+ {
+  "imp": "_OBJC_CLASS_$_UIImpactFeedbackGenerator",
+  "x0": 1881141235,
+  "x1": 344967,
+  "x2": 344967,
+  "x3": 383184,
+  "lr": 48856
+ },
+ {
+  "imp": "_objc_getAssociatedObject",
+  "x0": 344967,
+  "x1": 344967,
+  "x2": 344967,
+  "x3": 383184,
+  "lr": 48868
+ },
+ {
+  "imp": "_OBJC_CLASS_$_UIButton",
+  "x0": 344880,
+  "x0_s": "UIKeyboardDockView",
+  "x1": 272860,
+  "x1_s": "onePressed:",
+  "x2": 111068,
+  "x3": 1881141232,
+  "lr": 48948
+ },
+ {
+  "imp": "_objc_getAssociatedObject",
+  "x0": 344967,
+  "x1": 272860,
+  "x1_s": "onePressed:",
+  "x2": 111068,
+  "x3": 1881141232,
+  "lr": 49092
+ },
+ {
+  "imp": "_OBJC_CLASS_$_UIImpactFeedbackGenerator",
+  "x0": 1881140195,
+  "x1": 344967,
+  "x2": 344967,
+  "x3": 1881141232,
+  "lr": 49116
+ },
+ {
+  "imp": "_objc_getAssociatedObject",
+  "x0": 344967,
+  "x1": 344967,
+  "x2": 344967,
+  "x3": 1881141232,
+  "lr": 49128
+ },
+ {
+  "imp": "_OBJC_CLASS_$_UIButton",
+  "x0": 344880,
+  "x0_s": "UIKeyboardDockView",
+  "x1": 273409,
+  "x1_s": "twoPressed:",
+  "x2": 134044,
+  "x3": 1881140192,
+  "lr": 245224
+ },
+ {
+  "imp": "_objc_getAssociatedObject",
+  "x0": 344967,
+  "x1": 273409,
+  "x1_s": "twoPressed:",
+  "x2": 134044,
+  "x3": 1881140192,
+  "lr": 49340
+ },
+ {
+  "imp": "_OBJC_CLASS_$_UIImpactFeedbackGenerator",
+  "x0": 1881139155,
+  "x1": 344967,
+  "x2": 344967,
+  "x3": 1881140192,
+  "lr": 49364
+ },
+ {
+  "imp": "_objc_getAssociatedObject",
+  "x0": 344967,
+  "x1": 344967,
+  "x2": 344967,
+  "x3": 1881140192,
+  "lr": 49376
+ },
+ {
+  "imp": "_OBJC_CLASS_$_UIButton",
+  "x0": 344880,
+  "x0_s": "UIKeyboardDockView",
+  "x1": 273373,
+  "x1_s": "threePressed:",
+  "x2": 167244,
+  "x3": 1881139152,
+  "lr": 49444
+ },
+ {
+  "imp": "_MSHookMessageEx",
+  "x0": 344880,
+  "x0_s": "UIKeyboardDockView",
+  "x1": 272254,
+  "x1_s": "_configureDockItem:",
+  "x2": 180768,
+  "x3": 383192,
+  "lr": 245264
+ },
+ {
+  "imp": "_MSHookMessageEx",
+  "x0": 344880,
+  "x0_s": "UIKeyboardDockView",
+  "x1": 272088,
+  "x1_s": "_dockItemButtonWasTapped:withEvent:",
+  "x2": 208008,
+  "x3": 383200,
+  "lr": 49516
+ },
+ {
+  "imp": "_MSHookMessageEx",
+  "x0": 344880,
+  "x0_s": "UIKeyboardDockView",
+  "x1": 273131,
+  "x1_s": "setRightDockItem:",
+  "x2": 214060,
+  "x3": 383208,
+  "lr": 245296
+ },
+ {
+  "imp": "_objc_alloc_init",
+  "x0": 344808,
+  "x0_s": "dealloc",
+  "x1": 273131,
+  "x1_s": "setRightDockItem:",
+  "x2": 214060,
+  "x3": 383208,
+  "lr": 49584
+ },
+ {
+  "imp": "_MSHookMessageEx",
+  "x0": 344880,
+  "x0_s": "UIKeyboardDockView",
+  "x1": 344808,
+  "x1_s": "dealloc",
+  "x2": 221464,
+  "x3": 383216,
+  "lr": 49612
+ }
+]

@@ -1,0 +1,38 @@
+ 0 _MSHookMessageEx
+ 1 _NSStringFromClass
+ 2 _OBJC_CLASS_$_NSConstantDictionary
+ 3 _OBJC_CLASS_$_NSLayoutConstraint
+ 4 _OBJC_CLASS_$_NSLocale
+ 5 _OBJC_CLASS_$_UIButton
+ 6 _OBJC_CLASS_$_UIColor
+ 7 _OBJC_CLASS_$_UIImpactFeedbackGenerator
+ 8 _OBJC_CLASS_$_UIPasteboard
+ 9 _OBJC_CLASS_$_UIStackView
+10 _OBJC_CLASS_$_UIView
+11 __NSConcreteStackBlock
+12 __Unwind_Resume
+13 ___CFConstantStringClassReference
+14 ___chkstk_darwin
+15 ___gxx_personality_v0
+16 ___stack_chk_fail
+17 ___stack_chk_guard
+18 _class_addMethod
+19 _class_addProperty
+20 _memcpy
+21 _objc_alloc
+22 _objc_alloc_init
+23 _objc_autoreleaseReturnValue
+24 _objc_getAssociatedObject
+25 _objc_getClass
+26 _objc_msgSend
+27 _objc_opt_class
+28 _objc_opt_respondsToSelector
+29 _objc_release
+30 _objc_retain
+31 _objc_retainAutoreleaseReturnValue
+32 _objc_retainAutoreleasedReturnValue
+33 _objc_setAssociatedObject
+34 _objc_storeStrong
+35 _sel_registerName
+36 _snprintf
+37 _strlen

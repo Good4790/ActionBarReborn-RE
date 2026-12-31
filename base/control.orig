@@ -1,0 +1,13 @@
+Package: netskao.actionbarreborns
+Version: 1.1-2
+Section: Netskao-Tweaks
+Maintainer: Nets
+Depends: firmware (>= 15.0), mobilesubstrate
+Architecture: iphoneos-arm64e
+Installed-Size: 796
+Name: ActionBar Reborn
+Author: Netskao
+Description: 键盘底部显示[撤销] [选择] [粘贴]按钮。Undo, redo, select all, copy, cut and paste actions on bottom of keyboard. ActionBar Free Reborn Edition
+SileoDepiction: https://TrollStoreX.Github.io/sileodepiction/ActionBarReborn/js.json
+icon: https://TrollStoreX.Github.io/sileodepiction/ActionBarReborn/icon.png
+Pre-Depends: rootless-compat(>= 0.9)

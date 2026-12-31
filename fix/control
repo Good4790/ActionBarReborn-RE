@@ -1,0 +1,9 @@
+Package: com.good4790.abrdockfix
+Name: ABRDockFix
+Version: 1.0.1
+Architecture: iphoneos-arm64e
+Description: ActionBar Reborn 键盘 dock 按钮"随机不显示"修复层
+Maintainer: Good4790
+Author: Good4790
+Section: Tweaks
+Depends: mobilesubstrate
