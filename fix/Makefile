@@ -1,7 +1,6 @@
 TARGET := iphone:clang:latest:15.0
 ARCHS = arm64 arm64e
 
-THEOS_PACKAGE_SCHEME = rootful
 INSTALL_TARGET_PROCESSES = SpringBoard
 
 include $(THEOS)/makefiles/common.mk
