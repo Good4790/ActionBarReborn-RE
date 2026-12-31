@@ -22,6 +22,10 @@
 
 #import <substrate.h>
 
+// 私有类声明（UIKit 里没有公开头文件，Logos 需要知道它是 UIView 子类才能用 window/superview）
+@interface UIKeyboardDockView : UIView
+@end
+
 #define ABR_LOG(...) ABRLog(__VA_ARGS__)
 
 static NSString *const kABRReplaySeenKey = @"abr.replaySeen";
