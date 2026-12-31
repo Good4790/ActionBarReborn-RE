@@ -371,3 +371,17 @@ ActionBarReborn_逆向/
 - **运行时解密的常量**：`setRightDockItem:` 的 `initWithImageName:identifier:` 两个明文（图标名 + identifier）和 `_configureDockItem:` 里的部分 type-encoding，是在栈上按块解密后立刻使用的；静态段里没有明文，仿真里参数指针处首字节为 `0x1c`（不是合法字符串头）。要拿到得在解密 `stur` 之后下断读指针。
 - **真机形态**：按钮到底是"图标"还是"文字"、`heightAnchor` 的具体常量、三按钮间距，只能上机看。代码里能确认的是：`UIButton` + `UIStackView` + 手写约束 + `layer.cornerRadius`。
 
+---
+
+## 11. 修复层（ABRDockFix，随包发布的 1.1-2+fix1）
+
+**根因**：按钮进入 dock 的唯一入口是 `-setRightDockItem:`，而系统只在"右侧 dock item 变化"时调用它；`UIKeyboard` 复用 `UIKeyboardDockView` 时这一轮可能不再调用 → 该轮键盘没有按钮；收起再展开恰好触发一次 → 按钮出现。是**装载时机**问题，不是绘制问题。
+
+**做法**：新增 `ABRDockFix.dylib`（原 dylib 一字未改，同包内共存）：
+- `%hook UIKeyboardDockView -didMoveToWindow`：上屏时在 60 ms / 300 ms 各回放一次 `[dock setRightDockItem:dock.rightDockItem]`；
+- 插件自己的 hook 忽略该入参、重建自己的 `UIKeyboardDockItem` 再 `%orig`，因此对系统是"替换成该有的那个"，不会叠出多余按钮；
+- 每个 dock 实例每轮只回放一次（关联对象打标），`-didMoveToSuperview` 变 nil 时清标记；
+- 兜底 `%hook -_configureDockItem:`；
+- 日志 `/var/tmp/abrdockfix.log`。
+
+**验证状态**：代码级、编译级通过（arm64 + arm64e fat，ldid 签名，CI 出包）；**真机行为未验证**，需要你上机验收。
