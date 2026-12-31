@@ -57,6 +57,7 @@ jobs:
           Depends: firmware (>= 15.0), mobilesubstrate
           Pre-Depends: rootless-compat(>= 0.9)
           Installed-Size: $SIZE
+          Maintainer: Good4790 <good4790@users.noreply.github.com>
           Author: Netskao (fix layer by Good4790)
           Description: 键盘底部显示[撤销][选择][粘贴]按钮；修复弹出键盘时按钮随机不跟随出现的问题。
           EOF
