@@ -70,6 +70,15 @@ fat 二进制先用 `llvm-lipo -thin` 拆、逐片处理、再 `llvm-lipo -creat
 
 ---
 
+## 3.5 fix2 → fix3 回归修复（必读）
+
+fix2 在真机 Spotlight（iOS 16.1.2, iPhone 14 Pro）加载即崩：`EXC_BAD_ACCESS (SIGBUS)`，栈 `ABRDockFixInit → ABRLog → objc_storeStrong`，异常地址 `0xdac11950`。两条根因：
+
+1. **构造函数里用了 Foundation**：libinjector 先 `dlopen` 本 dylib，Loaded images 里 Foundation 排在后面，它的 initializer 还没跑完，第一条 ObjC 消息就可能踩空。
+2. **arm64e ABI 版本不对**：theos 自带 clang11 产出的 arm64e `cpusubtype = 0x2`（ABI v0），而 iOS 16 需要 `0x80000002`（ABI v1，原版 dylib 就是 v1）。ABI 不匹配时 objc/ptrauth 调用会跳到错误地址。
+
+处置：**构造函数整段删除**（日志路径选择改纯 C `access()`，第一次 hook 调用时才初始化）；**`ARCHS = arm64`**，不再出 arm64e slice（arm64 在 arm64e 进程里可用，dyld 挑兼容 slice，这是 theos clang11 环境下最稳的落地方式）。
+
 ## 4. 键盘按钮"随机不出现"的根因与 2.0 判据
 
 **根因链**（逆向 + 实测现象对齐）：

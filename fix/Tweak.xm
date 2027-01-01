@@ -32,32 +32,47 @@ static NSString *const kABRAttemptsKey = @"abr.attempts";
 static NSString *const kABRTimerKey = @"abr.timer";
 
 // ---------------------------------------------------------------- 日志
-static void ABRLog(NSString *fmt, ...) {
-    static NSString *path = nil;
-    static BOOL inited = NO;
-    if (!inited) {
-        inited = YES;
-        NSMutableArray *cands = [NSMutableArray arrayWithObjects:
-            @"/var/tmp/abrdockfix.log",
-            [NSTemporaryDirectory() stringByAppendingPathComponent:@"abrdockfix.log"],
-            @"/tmp/abrdockfix.log", nil];
-        NSString *bundle = [[NSBundle mainBundle] bundlePath];
-        if (bundle) [cands addObject:[bundle stringByAppendingPathComponent:@"abrdockfix.log"]];
-        for (NSString *p in cands) {
-            if (!p) continue;
-            if ([[NSFileManager defaultManager] isWritableFileAtPath:[p stringByDeletingLastPathComponent]]) {
-                path = p;
-                break;
-            }
+// 关键：构造函数里绝对不要碰 Foundation。
+// libinjector 会先 dlopen 本 dylib，此时 Foundation/UIKitCore 的 initializer 可能还没跑完，
+// 在 %ctor 里发第一条 ObjC 消息会直接 SIGBUS（实测 Spotlight@iOS16.1.2 崩在 objc_storeStrong）。
+// 所以路径选择用纯 C（access 探测），且只在第一次真正被 hook 调用时才初始化。
+static char g_logPath[512];
+
+static void ABRLogInitPath(void) {
+    if (g_logPath[0]) return;
+    static const char *cands[] = {
+        "/var/tmp/abrdockfix.log",
+        "/tmp/abrdockfix.log",
+        NULL
+    };
+    for (int i = 0; cands[i]; i++) {
+        const char *dir = cands[i];
+        char d[512];
+        snprintf(d, sizeof(d), "%s", dir);
+        char *slash = strrchr(d, '/');
+        if (slash) *slash = '\0';
+        if (access(d, W_OK) == 0) {
+            snprintf(g_logPath, sizeof(g_logPath), "%s", cands[i]);
+            return;
         }
     }
+    const char *tmp = getenv("TMPDIR");
+    if (tmp && access(tmp, W_OK) == 0) {
+        snprintf(g_logPath, sizeof(g_logPath), "%s/abrdockfix.log", tmp);
+        return;
+    }
+    g_logPath[0] = '\0';   // 全部不可写 → 退回 NSLog
+}
+
+static void ABRLog(NSString *fmt, ...) {
     va_list ap;
     va_start(ap, fmt);
     NSString *msg = [[NSString alloc] initWithFormat:fmt arguments:ap];
     va_end(ap);
     NSString *line = [NSString stringWithFormat:@"[%.3f] %@\n", CACurrentMediaTime(), msg];
-    if (path) {
-        FILE *f = fopen(path.UTF8String, "a");
+    ABRLogInitPath();
+    if (g_logPath[0]) {
+        FILE *f = fopen(g_logPath, "a");
         if (f) { fputs(line.UTF8String, f); fclose(f); return; }
     }
     NSLog(@"[ABRDockFix] %@", msg);
@@ -220,8 +235,3 @@ static void ABRCancel(id dock) {
 }
 
 %end
-
-// ---------------------------------------------------------------- 载入日志
-__attribute__((constructor)) static void ABRDockFixInit(void) {
-    ABRLog(@"ABRDockFix 2.0 已注入 pid=%d", getpid());
-}
