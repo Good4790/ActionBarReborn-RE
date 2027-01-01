@@ -8,3 +8,8 @@
 ## 逆向基线（2027-01-01）
 - 第二轮对象级仿真：309/309 条间接分支边 100% 执行覆盖；16 个函数调用序列、参数来源、文案字典全部还原。
 - 更正第一轮三处误判：`__objc_selrefs` 是全局池（不能归因到单个函数）、bind ordinal ≠ LIEF 导入顺序、按钮来自 `UIKeyboardDockItem` 而非自绘 `UIButton`。
+
+## 1.1-2+fix2 (2027-01-02)
+- 适配 Dopamine-Roothide + ElleKit 1.2-3：rpath 就地改写（去掉对 `.jbroot` 软链的依赖）、substrate 依赖弱化、依赖改 `ellekit (>= 1.2)`、按 roothide 布局重打包。
+- ABRDockFix 2.0：完成判据改为「插件真执行 + 按钮真在视图树」，允许 `setRightDockItem:nil`，50ms×6 重试 + layoutSubviews 兜底；移除 block 与静态 ObjC 类（arm64e FPAC 安全）。
+- 新增 `tools/weaken_substrate.py`、`tools/fix_rpath_inplace.py`、`tools/retarget_substrate.py`；CI 改为本地式可复现构建（theos → 适配 → dpkg-deb）。

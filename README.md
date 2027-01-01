@@ -78,3 +78,19 @@ CI 见 `.github/workflows/build-fix-deb.yml`：macOS runner 上编译 `ABRDockFi
 - `setRightDockItem:` 里 `initWithImageName:identifier:` 的图标名 / identifier 明文是栈上运行时解密，静态段里没有；仿真中未取到（参数指针首字节 `0x1c`）。
 - tag ↔ 动作的精确对应、点击命中后的分发实现（IMP 表 / `performSelector`）未通过仿真确证，标为 `[未定]`。
 - 全部结论来自静态逆向 + Unicorn 仿真，**没有真机日志**；本修复需上机验收。
+
+---
+
+## 3. fix2：Dopamine-Roothide / ElleKit 适配 + 键盘 dock 彻底修复
+
+- 详细盘点与适配说明：[`docs/源码盘点与DopamineRoothide适配.md`](docs/源码盘点与DopamineRoothide适配.md)
+- 成品：`ActionBarReborn_1.1-2_fix2_arm64e.deb`（174 KB，`iphoneos-arm64e`，`Depends: firmware (>= 15.0), ellekit (>= 1.2)`）
+
+| 改了什么 | 为什么 |
+|---|---|
+| 原版 dylib 的 `@loader_path/.jbroot/...` rpath 就地改写为 `@loader_path/../../../Library/Frameworks`、`../../../usr/lib` | roothide 上不一定有 `.jbroot` 软链，原来会"装了但一行日志都没有" |
+| `CydiaSubstrate` 依赖 `LC_LOAD_DYLIB` → `LC_LOAD_WEAK_DYLIB` | 缺软链时不再整包加载失败拖垮 UIKit 宿主 |
+| 去掉 `Pre-Depends: rootless-compat`，依赖改 `ellekit (>= 1.2)` | roothide/dpkg 下原依赖会拦安装 |
+| 新增 ABRDockFix 2.0（判据=插件真执行 + 按钮真在视图树；允许 `setRightDockItem:nil`；50ms×6 重试；无 block、无静态 ObjC 类） | 修「键盘弹出时按钮随机不出现」，并避免 clang11 arm64e 的 block/isa 崩溃面 |
+
+安装后排查：`tail -f /var/tmp/abrdockfix.log`。

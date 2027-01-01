@@ -1,20 +1,20 @@
-// ABRDockFix —— 修复 ActionBar Reborn 1.1-2 "键盘弹出时按钮随机不出现"
+// ABRDockFix 2.0 —— 修复 ActionBar Reborn 1.1-2「键盘弹出时底部按钮随机不出现」
 //
-// 逆向结论（见 docs/ActionBarReborn_1.1-2_逆向盘点.md）：
-//   插件把自定义按钮挂进 UIKeyboardDockView 的唯一入口是
-//   -setRightDockItem:（0x3442c）——它在这里自建一个 UIKeyboardDockItem 并打 tag。
-//   也就是说：**只有系统调用 setRightDockItem: 的那一次，按钮才会被装上**。
-//   UIKeyboard 会缓存 / 复用 dock view，某些弹出路径下不会再走这个方法，
-//   于是这一轮键盘就没有按钮；收起再展开时触发了一次 setRightDockItem:，按钮才出现
-//   —— 与你描述的现象完全一致。
+// 逆向结论（详见 docs/ActionBarReborn_1.1-2_逆向盘点.md）：
+//   插件把自定义按钮挂进 UIKeyboardDockView 的唯一入口是 -setRightDockItem:。
+//   它在该方法里自建 UIKeyboardDockItem → [item button] → setTag: → %orig。
+//   **只有系统这次调用 setRightDockItem:，按钮才会被装上**。
+//   键盘 framework 会缓存/复用 dock view，某些弹出路径不再调用该方法，
+//   于是这一轮没有按钮；收起再展开（重新走一次配置）才出现 —— 即“随机不显示”。
 //
-// 修复思路：在 dock view 每次"上屏"时补一次回放（replay），直接调回
-//   -setRightDockItem: 并把当前 right dock item 作为参数传进去。
-//   插件自己的 hook 会忽略这个入参、重新造一个自己的 item 再交给 %orig，
-//   所以对系统而言是"把右侧 item 换成它该有的那个"，不会叠加出多余的按钮。
-//   两次回放（60ms / 300ms）覆盖"上屏早于布局"和"上屏晚于布局"两种时序。
-//
-// 附带日志：/var/tmp/abrdockfix.log（沙盒内失败则退到 tmp 目录），便于真机确认触发情况。
+// 2.0 相比 1.0.1 的改动（针对“偶发仍不出现 / 出现晚一拍”）：
+//   1. 完成判据从「本次已回放过」改成「插件真的执行过 + 按钮确实在视图树上」。
+//   2. 回放不再要求 rightDockItem 非空：插件 hook 忽略入参、自建 item，传 nil 也能装上
+//      （1.0.1 在这里直接跳过，是残余偶发的主因）。
+//   3. 多级重试（每 50ms 一次、最多 6 次）+ layoutSubviews 兜底，不再“回放一次就永不重试”。
+//   4. 全程 NSTimer，不用 block：clang11 编 arm64e 的栈上 block isa 不做 pacda，
+//      iOS16 FPAC 下 retain/release 会崩。
+//   5. 日志多候选路径（/var/tmp → 容器 tmp → /tmp → App 目录），roothide 上也能落盘。
 
 #import <UIKit/UIKit.h>
 #import <QuartzCore/QuartzCore.h>
@@ -22,25 +22,30 @@
 
 #import <substrate.h>
 
-// 私有类声明（UIKit 里没有公开头文件，Logos 需要知道它是 UIView 子类才能用 window/superview）
+// 私有类声明：UIKit 无公开头文件，Logos 需要知道它是 UIView 子类
 @interface UIKeyboardDockView : UIView
 @end
 
-#define ABR_LOG(...) ABRLog(__VA_ARGS__)
+static NSString *const kABRStateKey = @"abr.state";        // 每个 dock 的 ABRDockState
+static NSString *const kABRPluginRanKey = @"abr.pluginRan";
+static NSString *const kABRAttemptsKey = @"abr.attempts";
+static NSString *const kABRTimerKey = @"abr.timer";
 
-static NSString *const kABRReplaySeenKey = @"abr.replaySeen";
-
-// ---- 日志（多候选路径：/var/tmp → 容器 tmp → /tmp） -------------------------
+// ---------------------------------------------------------------- 日志
 static void ABRLog(NSString *fmt, ...) {
     static NSString *path = nil;
     static BOOL inited = NO;
     if (!inited) {
         inited = YES;
-        NSArray *cands = @[ @"/var/tmp/abrdockfix.log",
-                            [NSTemporaryDirectory() stringByAppendingPathComponent:@"abrdockfix.log"],
-                            @"/tmp/abrdockfix.log" ];
+        NSMutableArray *cands = [NSMutableArray arrayWithObjects:
+            @"/var/tmp/abrdockfix.log",
+            [NSTemporaryDirectory() stringByAppendingPathComponent:@"abrdockfix.log"],
+            @"/tmp/abrdockfix.log", nil];
+        NSString *bundle = [[NSBundle mainBundle] bundlePath];
+        if (bundle) [cands addObject:[bundle stringByAppendingPathComponent:@"abrdockfix.log"]];
         for (NSString *p in cands) {
-            if (p && [[NSFileManager defaultManager] isWritableFileAtPath:[p stringByDeletingLastPathComponent]]) {
+            if (!p) continue;
+            if ([[NSFileManager defaultManager] isWritableFileAtPath:[p stringByDeletingLastPathComponent]]) {
                 path = p;
                 break;
             }
@@ -58,103 +63,165 @@ static void ABRLog(NSString *fmt, ...) {
     NSLog(@"[ABRDockFix] %@", msg);
 }
 
-// ---- 回放：把"插件该做的 setRightDockItem:"再走一遍 --------------------------
-static void ABRReplay(id dock, int shot) {
-    if (!dock) return;
-
-    // view 已经离开窗口就不用回放了（键盘收起后别硬塞）
-    if ([dock respondsToSelector:@selector(window)] && ![dock window]) {
-        ABR_LOG(@"shot%d skip: dock 已离开窗口", shot);
-        return;
+// ---------------------------------------------------------------- 状态（无静态 ObjC 类）
+// 不用自定义 @interface/@implementation：clang11 编 arm64e 的静态类 isa 不做 pacda，
+// iOS16 开 FPAC 后 %ctor 里第一次发消息就可能崩。这里改成运行期用
+// objc_allocateClassPair 建类（元数据由 runtime 自己生成，天然合规），也不使用 block。
+static id ABRGetRightDockItem(id dock) {
+    SEL s = NSSelectorFromString(@"rightDockItem");
+    if ([dock respondsToSelector:s]) {
+        @try { return ((id (*)(id, SEL))objc_msgSend)(dock, s); } @catch (__unused NSException *e) {}
     }
+    SEL s2 = NSSelectorFromString(@"_rightDockItem");
+    if ([dock respondsToSelector:s2]) {
+        @try { return ((id (*)(id, SEL))objc_msgSend)(dock, s2); } @catch (__unused NSException *e) {}
+    }
+    return nil;
+}
 
+// 判据：右侧 item 存在 → 它的 button 存在 → button 已挂进视图树
+static BOOL ABRDockHasVisibleItem(id dock) {
+    id item = ABRGetRightDockItem(dock);
+    if (!item) return NO;
+    id button = nil;
+    SEL btnSel = NSSelectorFromString(@"button");
+    if ([item respondsToSelector:btnSel]) {
+        @try { button = ((id (*)(id, SEL))objc_msgSend)(item, btnSel); } @catch (__unused NSException *e) {}
+    }
+    if (!button || ![button isKindOfClass:[UIView class]]) return NO;
+    UIView *v = (UIView *)button;
+    return v.superview != nil || [v window] != nil;
+}
+
+static void ABRReplay(id dock, NSString *why) {
+    if (!dock || ![dock isKindOfClass:[UIView class]] || ![dock window]) return;
     SEL setSel = NSSelectorFromString(@"setRightDockItem:");
-    if (![dock respondsToSelector:setSel]) {
-        ABR_LOG(@"shot%d skip: dock 不响应 setRightDockItem:", shot);
-        return;
-    }
-
-    // 取当前右侧 item 作为入参（插件 hook 会忽略它、重建自己的 item）
-    id item = nil;
-    SEL getSel = NSSelectorFromString(@"rightDockItem");
-    if ([dock respondsToSelector:getSel]) {
-        @try {
-            item = ((id (*)(id, SEL))objc_msgSend)(dock, getSel);
-        } @catch (__unused NSException *e) { item = nil; }
-    }
-    if (!item) {
-        SEL getSel2 = NSSelectorFromString(@"_rightDockItem");
-        if ([dock respondsToSelector:getSel2]) {
-            @try {
-                item = ((id (*)(id, SEL))objc_msgSend)(dock, getSel2);
-            } @catch (__unused NSException *e) { item = nil; }
-        }
-    }
-
-    if (!item) {
-        ABR_LOG(@"shot%d skip: 拿不到现有 right item（无可回放目标）", shot);
-        return;
-    }
-
+    if (![dock respondsToSelector:setSel]) return;
+    id item = ABRGetRightDockItem(dock);   // 允许 nil：插件 hook 忽略入参、自建 item
     @try {
         ((void (*)(id, SEL, id))objc_msgSend)(dock, setSel, item);
-        ABR_LOG(@"shot%d replay ok: dock=%p item=%p", shot, dock, item);
+        ABRLog(@"replay(%@) dock=%p item=%p", why, dock, item);
     } @catch (NSException *e) {
-        ABR_LOG(@"shot%d replay 抛异常: %@", shot, e);
+        ABRLog(@"replay(%@) 抛异常: %@", why, e);
     }
 }
 
+static void ABRTick(id self, SEL _cmd, NSTimer *t) {
+    id dock = t.userInfo;
+    if (!dock || ![dock isKindOfClass:[UIView class]] || ![dock window]) {
+        [t invalidate];
+        return;
+    }
+    NSNumber *attemptsNum = objc_getAssociatedObject(dock, (__bridge const void *)kABRAttemptsKey);
+    NSInteger attempts = attemptsNum ? attemptsNum.integerValue : 0;
+    BOOL ran = [objc_getAssociatedObject(dock, (__bridge const void *)kABRPluginRanKey) boolValue];
+
+    if (ran && ABRDockHasVisibleItem(dock)) {
+        ABRLog(@"tick 完成：插件已执行且按钮在树上 dock=%p attempts=%ld", dock, (long)attempts);
+        [t invalidate];
+        return;
+    }
+    if (attempts < 6) {
+        attempts += 1;
+        objc_setAssociatedObject(dock, (__bridge const void *)kABRAttemptsKey, @(attempts),
+                                 OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+        ABRReplay(dock, [NSString stringWithFormat:@"tick#%ld ran=%d", (long)attempts, ran]);
+        objc_setAssociatedObject(dock, (__bridge const void *)kABRPluginRanKey, @NO,
+                                 OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    } else {
+        ABRLog(@"tick 到顶：仍未见按钮 dock=%p", dock);
+        [t invalidate];
+    }
+}
+
+// 运行期建类：只做 NSTimer 的 target
+static id ABRTimerTarget(void) {
+    static id target = nil;
+    if (target) return target;
+    Class cls = objc_getClass("ABRDockTimer");
+    if (!cls) {
+        cls = objc_allocateClassPair([NSObject class], "ABRDockTimer", 0);
+        class_addMethod(cls, @selector(tick:), (IMP)ABRTick, "v24@0:8@16");
+        objc_registerClassPair(cls);
+    }
+    target = [[cls alloc] init];
+    return target;
+}
+
+// ---------------------------------------------------------------- 调度
 static void ABRScheduleReplay(id dock) {
-    // 两个时间点，覆盖"上屏早于布局"和"上屏晚于布局"
-    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.06 * NSEC_PER_SEC)),
-                   dispatch_get_main_queue(), ^{ ABRReplay(dock, 1); });
-    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.30 * NSEC_PER_SEC)),
-                   dispatch_get_main_queue(), ^{ ABRReplay(dock, 2); });
+    if (![dock isKindOfClass:[UIView class]]) return;
+    NSTimer *cur = objc_getAssociatedObject(dock, (__bridge const void *)kABRTimerKey);
+    if (cur && cur.isValid) return;                 // 本轮已在轮询
+    objc_setAssociatedObject(dock, (__bridge const void *)kABRAttemptsKey, @0,
+                             OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    NSTimer *t = [NSTimer timerWithTimeInterval:0.05
+                                         target:ABRTimerTarget()
+                                       selector:@selector(tick:)
+                                       userInfo:dock
+                                        repeats:YES];
+    objc_setAssociatedObject(dock, (__bridge const void *)kABRTimerKey, t, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    [[NSRunLoop mainRunLoop] addTimer:t forMode:NSRunLoopCommonModes];
+    ABRLog(@"schedule dock=%p", dock);
+}
+
+static void ABRCancel(id dock) {
+    NSTimer *t = objc_getAssociatedObject(dock, (__bridge const void *)kABRTimerKey);
+    if (t) { [t invalidate]; objc_setAssociatedObject(dock, (__bridge const void *)kABRTimerKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC); }
+    objc_setAssociatedObject(dock, (__bridge const void *)kABRAttemptsKey, @0, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    objc_setAssociatedObject(dock, (__bridge const void *)kABRPluginRanKey, @NO, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
 }
 
 // ===========================================================================
 %hook UIKeyboardDockView
 
-// dock view 每次上屏都会走这里 —— 这是"键盘出现"最可靠的信号
 - (void)didMoveToWindow {
     %orig;
-    if (!self.window) return;                 // 收起键盘时不动作
-
-    NSNumber *seen = objc_getAssociatedObject(self, (__bridge const void *)kABRReplaySeenKey);
-    if (seen && seen.boolValue) {
-        ABR_LOG(@"didMoveToWindow: 本实例本轮已回放过 dock=%p", self);
-        return;
+    if ([self window]) {
+        ABRLog(@"didMoveToWindow 上屏 dock=%p", self);
+        ABRScheduleReplay(self);
+    } else {
+        ABRCancel(self);                     // 收键盘：清状态，下次重新补
     }
-    objc_setAssociatedObject(self, (__bridge const void *)kABRReplaySeenKey,
-                             @YES, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-    ABR_LOG(@"didMoveToWindow: 上屏，安排回放 dock=%p", self);
-    ABRScheduleReplay(self);
 }
 
-// 兜底：万一某些路径不产生 didMoveToWindow（view 复用到已有 window），
-// 系统配置 dock item 时也补一次（每个实例每轮只补一次）
-- (void)_configureDockItem:(id)item {
-    %orig;
-    NSNumber *seen = objc_getAssociatedObject(self, (__bridge const void *)kABRReplaySeenKey);
-    if (seen && seen.boolValue) return;
-    objc_setAssociatedObject(self, (__bridge const void *)kABRReplaySeenKey,
-                             @YES, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-    ABR_LOG(@"_configureDockItem: 兜底安排回放 dock=%p", self);
-    ABRScheduleReplay(self);
-}
-
-// 收起键盘后清掉标记，下一次上屏可以再补
 - (void)didMoveToSuperview {
     %orig;
-    if (!self.superview) {
-        objc_setAssociatedObject(self, (__bridge const void *)kABRReplaySeenKey,
-                                 @NO, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    if (self.superview && [self window]) ABRScheduleReplay(self);
+}
+
+// 布局兜底：不产生 didMoveToWindow 的路径也会重新布局
+- (void)layoutSubviews {
+    %orig;
+    if (![self window]) return;
+    if (ABRDockHasVisibleItem(self)) return;
+    ABRScheduleReplay(self);
+}
+
+// 插件真正干活的方法：记录“它执行过”，作为完成判据的一半
+- (void)setRightDockItem:(id)item {
+    %orig;
+    if ([self window]) {
+        objc_setAssociatedObject(self, (__bridge const void *)kABRPluginRanKey, @YES,
+                                 OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+        ABRLog(@"setRightDockItem 已执行 dock=%p item=%p", self, item);
     }
+}
+
+// 系统配置 dock item 时补一次
+- (void)_configureDockItem:(id)item {
+    %orig;
+    if ([self window] && !ABRDockHasVisibleItem(self)) ABRScheduleReplay(self);
+}
+
+- (void)dealloc {
+    ABRCancel(self);
+    %orig;
 }
 
 %end
 
-// ---- 载入日志 -----------------------------------------------------------------
+// ---------------------------------------------------------------- 载入日志
 __attribute__((constructor)) static void ABRDockFixInit(void) {
-    ABR_LOG(@"ABRDockFix 已注入 pid=%d", getpid());
+    ABRLog(@"ABRDockFix 2.0 已注入 pid=%d", getpid());
 }

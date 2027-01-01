@@ -3,6 +3,11 @@ name: build-fix-deb
 on:
   push:
     branches: [ main ]
+    paths:
+      - "fix/**"
+      - "base/**"
+      - "tools/**"
+      - ".github/workflows/build-fix-deb.yml"
   workflow_dispatch:
 
 permissions:
@@ -14,70 +19,81 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: 安装 Theos + iOS SDK（Linux runner，无需 Mac）
+      - name: 安装 Theos + iOS SDK
         uses: Randomblock1/theos-action@v1
         with:
           theos-dir: ${{ github.workspace }}/theos
 
-      - name: 编译 ABRDockFix.dylib
+      - name: 编译 ABRDockFix（arm64 + arm64e）
         run: |
           set -e
           export THEOS=${{ github.workspace }}/theos
           make -C fix clean || true
-          make -C fix stage FINALPACKAGE=1 THEOS=$THEOS
-          find fix/.theos/_ -name "*.dylib" -o -name "*.plist" | sort
+          make -C fix THEOS=$THEOS
+          ls -l fix/.theos/obj/debug/ABRDockFix.dylib
 
-      - name: 组装合并 deb（原插件 + 修复层）
+      - name: 适配 Mach-O（rpath / 弱化 substrate）
         run: |
           set -e
-          STAGE=fix/.theos/_
-          OUT=pkg
-          rm -rf $OUT
-          mkdir -p $OUT/DEBIAN $OUT/Library/MobileSubstrate/DynamicLibraries
-          LIB=$OUT/Library/MobileSubstrate/DynamicLibraries
+          TC=$THEOS/toolchain/linux/iphone/bin
+          mkdir -p build
+          # 原版 dylib：就地改 rpath + 弱化
+          i=0
+          for a in $($TC/llvm-lipo -archs base/ActionBarReborn.dylib); do
+            $TC/llvm-lipo -thin $a base/ActionBarReborn.dylib -output /tmp/b$i
+            python3 tools/fix_rpath_inplace.py /tmp/b$i
+            python3 tools/weaken_substrate.py /tmp/b$i
+            i=$((i+1))
+          done
+          $TC/llvm-lipo -create /tmp/b0 /tmp/b1 -output build/ActionBarReborn.dylib
+          # 修复层：依赖路径改 @rpath + 弱化
+          i=0
+          for a in $($TC/llvm-lipo -archs fix/.theos/obj/debug/ABRDockFix.dylib); do
+            $TC/llvm-lipo -thin $a fix/.theos/obj/debug/ABRDockFix.dylib -output /tmp/a$i
+            python3 tools/retarget_substrate.py /tmp/a$i
+            i=$((i+1))
+          done
+          $TC/llvm-lipo -create /tmp/a0 /tmp/a1 -output build/ABRDockFix.dylib
+          $TC/ldid2 -S build/ActionBarReborn.dylib || true
+          $TC/ldid2 -S build/ABRDockFix.dylib || true
 
-          cp base/ActionBarReborn.dylib $LIB/
-          cp base/ActionBarReborn.plist $LIB/
-          ln -sf /usr/lib/DynamicPatches/AutoPatches.dylib $LIB/ActionBarReborn.dylib.roothidepatch
-
-          cp $STAGE/Library/MobileSubstrate/DynamicLibraries/ABRDockFix.dylib $LIB/
+      - name: 组包（roothide 布局 / iphoneos-arm64e）
+        run: |
+          set -e
+          rm -rf pkg && mkdir -p pkg/DEBIAN pkg/Library/MobileSubstrate/DynamicLibraries
+          LIB=pkg/Library/MobileSubstrate/DynamicLibraries
+          cp build/ActionBarReborn.dylib build/ABRDockFix.dylib $LIB/
+          cp base/ActionBarReborn.plist $LIB/ActionBarReborn.plist
           cp fix/ABRDockFix.plist $LIB/ABRDockFix.plist
+          ln -sf /usr/lib/DynamicPatches/AutoPatches.dylib $LIB/ActionBarReborn.dylib.roothidepatch
           ln -sf /usr/lib/DynamicPatches/AutoPatches.dylib $LIB/ABRDockFix.dylib.roothidepatch
-
-          ldid -S $LIB/ActionBarReborn.dylib || true
-          ldid -S $LIB/ABRDockFix.dylib || true
-
-          SIZE=$(du -sk $OUT | cut -f1)
-          cat > $OUT/DEBIAN/control <<EOF
+          SIZE=$(du -sk pkg | cut -f1)
+          cat > pkg/DEBIAN/control <<EOF
           Package: netskao.actionbarreborns
           Name: ActionBar Reborn (Dock Fix)
-          Version: 1.1-2+fix1
+          Version: 1.1-2+fix2
           Architecture: iphoneos-arm64e
           Section: Netskao-Tweaks
-          Depends: firmware (>= 15.0), mobilesubstrate
-          Pre-Depends: rootless-compat(>= 0.9)
+          Depends: firmware (>= 15.0), ellekit (>= 1.2)
           Installed-Size: $SIZE
           Maintainer: Good4790 <good4790@users.noreply.github.com>
-          Author: Netskao (fix layer by Good4790)
-          Description: 键盘底部显示[撤销][选择][粘贴]按钮；修复弹出键盘时按钮随机不跟随出现的问题。
+          Author: Netskao (original), Good4790 (dock fix / roothide port)
+          Description: 键盘底部显示 [撤销] [选择] [粘贴]，RootHide/Dopamine-Roothide + ElleKit 1.2-3 适配版，修复键盘弹出时按钮随机不显示。
+          Homepage: https://github.com/Good4790/ActionBarReborn-RE
           EOF
+          dpkg-deb -Zxz --root-owner-group -b pkg ActionBarReborn_1.1-2_fix2_arm64e.deb
+          ls -l ActionBarReborn_1.1-2_fix2_arm64e.deb
 
-          dpkg-deb -b $OUT ActionBarReborn_1.1-2_fix1_arm64e.deb
-          dpkg-deb -c ActionBarReborn_1.1-2_fix1_arm64e.deb
-          dpkg-deb -f ActionBarReborn_1.1-2_fix1_arm64e.deb Package Version Architecture
-
-      - name: 上传构建产物
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
-          name: ActionBarReborn-fix-deb
-          path: ActionBarReborn_1.1-2_fix1_arm64e.deb
+          name: ActionBarReborn-fix2
+          path: ActionBarReborn_1.1-2_fix2_arm64e.deb
 
-      - name: 发布 Release（可直接下载安装）
+      - name: 发布 Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release delete "v1.1-2-fix1" --yes --cleanup-tag || true
-          gh release create "v1.1-2-fix1" \
-            ActionBarReborn_1.1-2_fix1_arm64e.deb \
-            --title "ActionBar Reborn 1.1-2 + Dock 显示修复 (fix1)" \
-            --notes "原插件二进制未改动，额外加载 ABRDockFix.dylib：dock view 每次上屏时回放 -setRightDockItem:（60ms/300ms），修复「弹键盘时按钮有时不跟着出现、收起再展开才出现」。日志 /var/tmp/abrdockfix.log。"
+          gh release delete v1.1-2-fix2 -y 2>/dev/null || true
+          gh release create v1.1-2-fix2 ActionBarReborn_1.1-2_fix2_arm64e.deb \
+            -t "v1.1-2-fix2 · Dopamine-Roothide / ElleKit 适配 + 键盘 dock 修复" \
+            -n "原版 1.1-2 + ABRDockFix 2.0；iphoneos-arm64e；Depends: ellekit (>=1.2)"

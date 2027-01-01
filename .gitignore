@@ -1,3 +1,7 @@
 fix/.theos/
 *.deb
 *.zip
+build/
+pkg/
+fix/.theos/
+*.deb
